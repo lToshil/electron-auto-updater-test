@@ -1,0 +1,50 @@
+{
+  "name": "electron-auto-updater-test",
+  "version": "1.0.0",
+  "description": "A testproject for getting electron-updater to work with github",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64",
+    "publish": "node publish.js"
+  },
+  "author": "T.Matsuyama",
+  "license": "ISC",
+  "build": {
+    "appId": "your.id",
+    "productName": "EAUT",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "publish": [
+        {
+          "provider": "github",
+          "owner": "lToshil",
+          "repo": "electron-auto-updater-test"
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Electron Auto Updater Test"
+    }
+  },
+  "devDependencies": {
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.1",
+    "electron-updater": "^6.6.2"
+  }
+}
